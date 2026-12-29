@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Post to my site</title>
+<style>
+body{margin:0;background:#fbfdff;color:#142536;font:1rem/1.6 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:28px 20px}
+h1{margin:0 0 16px}
+label{display:block;margin-bottom:10px}
+input{display:block;box-sizing:border-box;width:100%;padding:10px;border:1px solid #c4d8e8;border-radius:8px;font:inherit}
+input[type=checkbox]{display:inline;width:auto}
+button{background:#08697d;color:#fff;border:0;border-radius:8px;padding:11px 18px;font:inherit;cursor:pointer}
+#msg{font-weight:600;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<h1>Post to my site</h1>
+<label>GitHub username <input id="user" autocomplete="username"></label>
+<label>Repository name <input id="repo"></label>
+<label>GitHub token <input id="token" type="password" autocomplete="current-password"></label>
+
+<label>HTML file <input id="file" type="file" accept=".html,.htm"></label>
+
+<label><input id="replace" type="checkbox"> Replace a post with the same file name</label>
+<button id="go">Publish</button>
+<p id="msg" role="status"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const read=(f,how)=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r[how](f)});
+const b64=async s=>(await read(s,'readAsDataURL')).split(',')[1];
+['user','repo'].forEach(k=>{try{$(k).value=localStorage.getItem(k)||''}catch(e){}$(k).onchange=()=>{try{localStorage.setItem(k,$(k).value.trim())}catch(e){}}});
+
+async function build(){
+  const f=$('file').files[0];
+  if(!f) throw new Error('Choose an HTML file first.');
+  const name=f.name.toLowerCase().replace(/\.htm$/,'.html').replace(/[^a-z0-9.]+/g,'-');
+  if(!name.endsWith('.html')) throw new Error('Only .html files can be posted.');
+  return {name,body:f};
+}
+
+$('go').onclick=async()=>{
+  const say=t=>$('msg').textContent=t;
+  $('go').disabled=true;say('Publishing…');
+  try{
+    const [user,repo,token]=['user','repo','token'].map(i=>$(i).value.trim());
+    if(!user||!repo||!token) throw new Error('Fill in your username, repository and token.');
+    const {name,body}=await build();
+    if(name==='index.html'||name==='admin.html') throw new Error('Choose a different file name.');
+    const url=`https://api.github.com/repos/${encodeURIComponent(user)}/${encodeURIComponent(repo)}/contents/${encodeURIComponent(name)}`;
+    const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
+    const old=await fetch(url,{headers,cache:'no-store'});
+    if(!old.ok&&old.status!==404) throw new Error('GitHub refused the request ('+old.status+'). Check your details.');
+    const data={message:'Post '+name,content:await b64(body)};
+    if(old.ok){
+      if(!$('replace').checked) throw new Error(name+' already exists. Tick Replace to overwrite it.');
+      data.sha=(await old.json()).sha;
+    }
+    const res=await fetch(url,{method:'PUT',headers,body:JSON.stringify(data)});
+    if(!res.ok) throw new Error('Publish failed ('+res.status+'). Check the token can write to this repository.');
+    say('Sent: '+name+'. It appears on your site after Render redeploys.');
+    $('file').value='';$('replace').checked=false;
+  }catch(e){say(e.message)}
+  $('go').disabled=false;
+};
+</script>
+</body>
+</html>
