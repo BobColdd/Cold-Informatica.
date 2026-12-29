@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understanding Equal Subnetting — A Manual Lesson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbfdff;--panel:#eef5fb;--panel2:#e6f0f8;--ink:#142536;--muted:#4d6173;--cyan:#08697d;--gold:#8a5200;--line:#d3e0eb;--green:#146c43}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.72}
+a{color:var(--cyan)}.hero{min-height:78vh;display:flex;align-items:end;padding:clamp(28px,7vw,100px);position:relative;background:linear-gradient(90deg,rgba(251,253,255,.96),rgba(251,253,255,.78) 55%,rgba(251,253,255,.2)),linear-gradient(0deg,var(--bg),transparent 65%),url('https://www.innovsemitech.com/static/upload/other/20230802/1690991453299799.jpeg') center/cover}
+.hero-inner{max-width:850px}.eyebrow{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);font-weight:700}.hero h1{font:800 clamp(2.5rem,7vw,5.8rem)/1.04 Manrope,sans-serif;letter-spacing:-.055em;margin:18px 0}.hero p{font-size:clamp(1rem,2vw,1.25rem);color:#2e4355;max-width:660px}.hero-meta{margin-top:30px;color:#4d6173;font-size:.88rem}
+.layout{display:grid;grid-template-columns:245px minmax(0,850px);gap:54px;max-width:1220px;margin:auto;padding:60px 28px}.toc{position:sticky;top:22px;align-self:start;border-left:1px solid var(--line);padding-left:18px}.toc strong{display:block;color:var(--cyan);font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}.toc a{display:block;text-decoration:none;color:var(--muted);font-size:.87rem;padding:5px 0}.toc a:hover{color:var(--ink)}.content{min-width:0}section{margin:0 0 76px;scroll-margin-top:30px}.kicker{color:var(--cyan);font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}h2{font:700 clamp(1.8rem,4vw,2.7rem)/1.15 Manrope,sans-serif;letter-spacing:-.035em;margin:8px 0 18px}h3{font:700 1.22rem Manrope,sans-serif;margin:28px 0 10px}p{color:#33485a;margin:12px 0}.lead{font-size:1.13rem;color:#1d3142}.photo{width:100%;height:260px;object-fit:cover;border-radius:12px;margin:22px 0 8px;display:block}.caption{font-size:.78rem;color:#5b7083;margin:0 0 22px}.callout{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--cyan);padding:18px 20px;border-radius:9px;margin:22px 0}.callout.gold{border-left-color:var(--gold)}.callout strong{color:var(--ink)}.mono{font-family:"IBM Plex Mono",monospace}.binary{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.bit{background:#e8f2fa;border:1px solid #bcd2e4;padding:10px 13px;border-radius:7px;font:600 1rem "IBM Plex Mono";color:var(--cyan);text-align:center;min-width:45px}.bit small{display:block;color:#4d6173;font:400 .65rem "DM Sans";margin-top:3px}.bit.host{color:var(--gold);border-color:#d9ad6b;background:#fdf1dc}.table-wrap{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:9px}table{width:100%;border-collapse:collapse;min-width:520px;background:#ffffff}th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:.92rem}th{color:var(--cyan);font-weight:600;background:#e6f0f8}td{color:#24394b}.diagram{background:#ffffff;border:1px solid var(--line);border-radius:10px;padding:20px;margin:22px 0}.octets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.octet{background:#e8f2fa;border:1px solid #bcd2e4;border-radius:8px;text-align:center;padding:14px 6px}.octet b{display:block;font:600 1.4rem "IBM Plex Mono";color:var(--cyan)}.octet span{font-size:.72rem;color:var(--muted)}.address{font:500 clamp(.9rem,2vw,1.18rem) "IBM Plex Mono";letter-spacing:.015em;overflow-wrap:anywhere;color:var(--ink)}.range{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.range div{background:#e6f0f8;padding:12px;border-radius:7px;border-top:3px solid var(--cyan)}.range b{display:block;font:600 .95rem "IBM Plex Mono";color:var(--ink)}.range span{font-size:.75rem;color:var(--muted)}.steps{counter-reset:step}.step{position:relative;padding:4px 0 20px 48px}.step:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#d9ecf6;color:var(--cyan);font-weight:700}.exercise{background:#f1f7fc;border:1px solid #c4d8e8;border-radius:12px;padding:22px;margin-top:25px}.exercise h3{margin-top:0}.answer{display:none;color:var(--green);margin-top:12px}.show{display:block}.btn{border:1px solid #08697d;background:#08697d;color:#fff;padding:10px 15px;border-radius:7px;font:600 .9rem "DM Sans";cursor:pointer}.btn:hover{background:#065465}.footer{border-top:1px solid var(--line);padding:28px;color:#5b7083;text-align:center;font-size:.8rem}
+@media(max-width:850px){.layout{display:block;padding:40px 20px}.toc{position:static;margin-bottom:45px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 15px}.toc strong{grid-column:1/-1}.hero{min-height:70vh}.photo{height:210px}}
+@media(max-width:480px){.range{grid-template-columns:repeat(2,1fr)}.octets{gap:4px}.octet{padding:10px 2px}.octet b{font-size:1.05rem}.bit{min-width:36px;padding:8px}.hero{min-height:65vh}}
+.photo{height:340px;border-radius:0;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 72%,transparent)}
+@media(max-width:850px){.photo{height:240px}}
+.caption a{color:inherit}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">Networking foundations · A visual, manual lesson</div>
+  <h1>Understanding<br>Equal Subnetting</h1>
+  <p>Before calculating subnets, understand what an IP address is made of, why its structure looks the way it does, and what the slash actually tells you.</p>
+  <div class="hero-meta">A slow walk from binary digits to practical IPv4 subnet ranges.</div>
+ </div>
+</header>
+<div class="layout">
+<nav class="toc">
+ <strong>Lesson map</strong>
+ <a href="#bits">01 · The bit</a><a href="#octet">02 · Why eight bits?</a>
+ <a href="#ipv4">03 · Why four octets?</a><a href="#ipv6">04 · IPv4 and IPv6</a>
+ <a href="#slash">05 · What /x means</a><a href="#mask">06 · Subnet masks</a>
+ <a href="#equal">07 · Equal subnetting</a><a href="#worked">08 · Worked example</a>
+ <a href="#practice">09 · Try it yourself</a>
+</nav>
+<main class="content">
+<section id="bits">
+ <div class="kicker">01 · Start at the smallest unit</div><h2>What is a bit?</h2>
+ <p class="lead">A bit is a single binary digit. It can hold only one of two values: <span class="mono">0</span> or <span class="mono">1</span>.</p>
+ <p>Think of a tiny switch. It has two possible states: off or on. In digital systems, we represent those states as 0 and 1. A computer does not need a third symbol to represent a bit.</p>
+ <img class="photo" src="https://contenu.nyc3.digitaloceanspaces.com/journalist/cf897c18-ee38-4d53-878a-1f8d963ae7d1/thumbnail.jpeg" alt="Binary digits over a circuit board">
+ <p class="caption">Binary digits are the language used to represent data inside digital systems.</p>
+ <h3>What happens when we add more bits?</h3>
+ <p>One bit gives us two possible patterns: <span class="mono">0</span> and <span class="mono">1</span>. Add a second bit and each of those patterns can be followed by either 0 or 1:</p>
+ <div class="binary"><div class="bit">00</div><div class="bit">01</div><div class="bit">10</div><div class="bit">11</div></div>
+ <p>That gives four patterns. Add a third bit and every existing pattern can be extended in two ways, giving eight patterns. Each new bit doubles the number of patterns because it introduces another position that can be either 0 or 1.</p>
+ <div class="callout"><strong>Keep this principle:</strong> more bit positions mean more possible combinations. We will use that fact to understand why one octet can represent 256 different values.</div>
+</section>
+<section id="octet">
+ <div class="kicker">02 · Eight positions</div><h2>Why is an octet eight bits?</h2>
+ <figure style="margin:0"><img class="photo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/d/d7/Ethernet_RJ45_connector_p1160054.jpg" alt="Close-up of an RJ45 Ethernet connector" onerror="this.parentNode.remove()"><figcaption class="caption">An RJ45 connector has eight contacts, a handy picture for a group of eight. <a href="https://commons.wikimedia.org/wiki/File:Ethernet_RJ45_connector_p1160054.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+
+ <p>In IPv4, an address is organised into groups of eight bits. A group of eight bits is called an <strong>octet</strong> because “oct” means eight.</p>
+ <p>Each position has a place value. Starting from the left, the values are 128, 64, 32, 16, 8, 4, 2 and 1. These values are not arbitrary: each position is worth twice the position immediately to its right.</p>
+ <div class="diagram">
+  <div class="binary">
+   <div class="bit">128<small>position 1</small></div><div class="bit">64<small>position 2</small></div><div class="bit">32<small>position 3</small></div><div class="bit">16<small>position 4</small></div><div class="bit">8<small>position 5</small></div><div class="bit">4<small>position 6</small></div><div class="bit">2<small>position 7</small></div><div class="bit">1<small>position 8</small></div>
+  </div>
+  <p>When a bit is 1, include its place value. When it is 0, contribute nothing.</p>
+  <div class="address">1 1 0 0 0 0 0 0</div>
+  <p><span class="mono">128 + 64 = 192</span>. Therefore <span class="mono">11000000</span> in binary is 192 in decimal.</p>
+ </div>
+ <h3>Why does the range stop at 255?</h3>
+ <p>Set all eight positions to 1. Add the place values: 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255. That is the largest value an eight-bit group can represent.</p>
+ <p>But the number of possible patterns is one more than the largest value, because the first pattern is zero. The values run from 0 through 255: that is 256 distinct values.</p>
+ <div class="callout gold"><strong>Do not confuse the maximum value with the number of values.</strong> The maximum is 255; the count is 256 because zero is included.</div>
+</section>
+<section id="ipv4">
+ <div class="kicker">03 · The familiar address</div><h2>Why does IPv4 have four octets?</h2>
+ <p>An IPv4 address contains 32 bits in total. Those 32 bits are split into four groups of eight. Each group is written as a decimal number, and dots separate the groups.</p>
+ <img onerror="this.remove()" class="photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Patch_Panel.jpg?width=1280" alt="Ethernet patch panel with organised network cables">
+ <p class="caption"><a href="https://commons.wikimedia.org/wiki/File:Patch_Panel.jpg">Photo: Agott, CC BY-SA 3.0</a>. A physical network connects devices; IP addresses provide logical addressing for communication across that network.</p>
+ <div class="diagram">
+  <div class="octets"><div class="octet"><b>192</b><span>first octet</span></div><div class="octet"><b>168</b><span>second octet</span></div><div class="octet"><b>10</b><span>third octet</span></div><div class="octet"><b>25</b><span>fourth octet</span></div></div>
+  <p class="address" style="text-align:center;margin-top:16px">192 . 168 . 10 . 25</p>
+  <p style="text-align:center">8 bits + 8 bits + 8 bits + 8 bits = 32 bits</p>
+ </div>
+ <p>The four-part format is a human-friendly way of writing a 32-bit address. The dots mark the boundaries between octets; they are not extra bits.</p>
+ <p>Every decimal part must be between 0 and 255 because each part represents exactly eight bits.</p>
+</section>
+<section id="ipv6">
+ <div class="kicker">04 · The newer generation</div><h2>Why do we also have IPv6?</h2>
+ <p>IPv4 has a 32-bit address space. It was designed when the scale of the future internet was difficult to foresee. As more computers, phones, servers, sensors and other devices needed addresses, the available IPv4 space became insufficient for the long-term growth of the internet.</p>
+ <img class="photo" src="https://www.coretech-revolution.com/uploads/images/202604/c04d0a9b5d3aaf074803b289540ea4ce.jpg" alt="Illuminated fibre optic strands">
+ <p class="caption">The internet's growth required a much larger addressing system.</p>
+ <p>IPv6 uses 128 bits rather than 32. It is written in hexadecimal, in eight groups separated by colons. A group represents 16 bits. Hexadecimal uses the symbols 0–9 and a–f, allowing a compact way to write long binary values.</p>
+ <div class="callout"><strong>IPv4:</strong> 32 bits, commonly written as four decimal octets, for example <span class="mono">192.168.1.10</span>.<br><strong>IPv6:</strong> 128 bits, commonly written as eight hexadecimal groups, for example <span class="mono">2001:db8:0000:0000:0000:0000:0000:0010</span>.</div>
+ <p>IPv6 is not simply IPv4 with more octets. It has a different address format and additional protocol design features. The subnetting lesson here will focus on IPv4 because the dotted-decimal format makes the arithmetic easier to see.</p>
+</section>
+<section id="slash">
+ <div class="kicker">05 · The prefix</div><h2>What does /24 or /26 mean?</h2>
+ <p>The slash notation is called CIDR prefix notation. The number after the slash tells us how many bits, counted from the left, belong to the network portion of the address.</p>
+ <p>For example, <span class="mono">192.168.10.25/24</span> means the first 24 bits identify the network portion. IPv4 has 32 bits altogether, so the remaining eight bits are available for the host portion.</p>
+ <div class="diagram">
+  <p class="address">192.168.10.25/24</p>
+  <div class="binary">
+   <div class="bit" style="flex:3">NETWORK<small>24 bits</small></div>
+   <div class="bit host" style="flex:1">HOST<small>8 bits</small></div>
+  </div>
+  <p>The prefix is a boundary. It tells us where the network part ends and the host part begins.</p>
+ </div>
+ <p>With <span class="mono">/26</span>, 26 bits belong to the network portion and six bits remain for hosts. Compared with /24, two bits have moved from the host side into the network side. That is the key move when dividing a /24 network into four equal subnets.</p>
+</section>
+<section id="mask">
+ <div class="kicker">06 · Making the boundary visible</div><h2>What is a subnet mask?</h2>
+ <figure style="margin:0"><img class="photo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/9/9e/Network_card.jpg" alt="A network interface card" onerror="this.parentNode.remove()"><figcaption class="caption">A network card connects a device to the network where its address and mask are used. <a href="https://commons.wikimedia.org/wiki/File:Network_card.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+
+ <p>A subnet mask is another way of expressing the network/host boundary. In binary, the network bits are 1s and the host bits are 0s.</p>
+ <p>For a /24 mask, the first 24 bits are 1 and the final eight are 0:</p>
+ <div class="diagram">
+  <div class="address">11111111.11111111.11111111.00000000</div>
+  <p class="address">255 . 255 . 255 . 0</p>
+  <p>Each all-ones octet is 255. The final all-zero octet is 0.</p>
+ </div>
+ <p>For /26, the final octet has two 1s followed by six 0s: <span class="mono">11000000</span>. We already worked out that this binary value is 192.</p>
+ <div class="diagram">
+  <div class="address">11111111.11111111.11111111.11000000</div>
+  <p class="address">255 . 255 . 255 . 192</p>
+ </div>
+ <div class="table-wrap"><table><thead><tr><th>Prefix</th><th>Subnet mask</th><th>Host bits left</th></tr></thead><tbody>
+ <tr><td class="mono">/24</td><td class="mono">255.255.255.0</td><td>8</td></tr>
+ <tr><td class="mono">/25</td><td class="mono">255.255.255.128</td><td>7</td></tr>
+ <tr><td class="mono">/26</td><td class="mono">255.255.255.192</td><td>6</td></tr>
+ <tr><td class="mono">/27</td><td class="mono">255.255.255.224</td><td>5</td></tr>
+ <tr><td class="mono">/28</td><td class="mono">255.255.255.240</td><td>4</td></tr>
+ </tbody></table></div>
+</section>
+<section id="equal">
+ <div class="kicker">07 · Divide one network evenly</div><h2>What is equal subnetting?</h2>
+ <p class="lead">Equal subnetting means taking one network and dividing it into smaller networks that each contain the same number of addresses.</p>
+ <p>Imagine you have one block of 256 addresses and need four equal departments or network segments. You divide the block into four groups of 64 addresses each. Each group becomes its own subnet.</p>
+ <img class="photo" src="https://www.lorandka.com/images/hero/lan_cabling_02.jpg" alt="Structured network cabling and patch panel">
+ <p class="caption">A physical network may be organised into logical subnets for departments, floors, labs or other segments.</p>
+ <h3>Why does /24 become /26?</h3>
+ <p>A /24 network has eight host bits remaining. In the final octet, that gives 256 possible values, from 0 to 255. To create four equal groups, we need four distinct subnet identifiers.</p>
+ <p>One borrowed bit can distinguish two groups: 0 and 1. A second borrowed bit doubles that to four patterns: 00, 01, 10 and 11. So we borrow two bits from the host portion.</p>
+ <div class="diagram">
+  <div class="binary"><div class="bit" style="flex:1">00<small>subnet 1</small></div><div class="bit" style="flex:1">01<small>subnet 2</small></div><div class="bit" style="flex:1">10<small>subnet 3</small></div><div class="bit" style="flex:1">11<small>subnet 4</small></div></div>
+  <p>Borrowed bits identify the subnet. Six bits remain for addresses within each subnet.</p>
+ </div>
+ <p>The prefix therefore changes from /24 to /26. Each subnet has 64 total addresses. In a conventional IPv4 subnet, the first address identifies the network and the last is the broadcast address, leaving 62 usable host addresses.</p>
+</section>
+<section id="worked">
+ <div class="kicker">08 · Work it through manually</div><h2>Divide 192.168.10.0/24 into four equal subnets</h2>
+ <figure style="margin:0"><img class="photo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Linksys48portswitch.jpg" alt="A 48-port network switch" onerror="this.parentNode.remove()"><figcaption class="caption">Switches connect the devices that a subnet plan organises. <a href="https://commons.wikimedia.org/wiki/File:Linksys48portswitch.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+
+ <div class="steps">
+  <div class="step"><h3>Start with the original block</h3><p>Original network: <span class="mono">192.168.10.0/24</span>. Its last octet can range from 0 to 255, giving 256 total addresses.</p></div>
+  <div class="step"><h3>Find the size of each group</h3><p>256 addresses shared equally among four subnets gives 64 addresses per subnet.</p></div>
+  <div class="step"><h3>Find the starting points</h3><p>Start at zero, then keep adding 64: 0, 64, 128, 192. These are the four network addresses.</p></div>
+  <div class="step"><h3>Find each ending point</h3><p>Each block contains 64 addresses. The final address is one less than the next block's starting point. So the first block ends at 63, the second at 127, and so on.</p></div>
+ </div>
+ <div class="range">
+  <div><b>.0 – .63</b><span>Subnet 1</span></div><div><b>.64 – .127</b><span>Subnet 2</span></div><div><b>.128 – .191</b><span>Subnet 3</span></div><div><b>.192 – .255</b><span>Subnet 4</span></div>
+ </div>
+ <div class="table-wrap"><table><thead><tr><th>Subnet</th><th>Network address</th><th>Usable host range</th><th>Broadcast</th></tr></thead><tbody>
+ <tr><td>1</td><td class="mono">192.168.10.0</td><td class="mono">.1 – .62</td><td class="mono">.63</td></tr>
+ <tr><td>2</td><td class="mono">192.168.10.64</td><td class="mono">.65 – .126</td><td class="mono">.127</td></tr>
+ <tr><td>3</td><td class="mono">192.168.10.128</td><td class="mono">.129 – .190</td><td class="mono">.191</td></tr>
+ <tr><td>4</td><td class="mono">192.168.10.192</td><td class="mono">.193 – .254</td><td class="mono">.255</td></tr>
+ </tbody></table></div>
+ <div class="callout gold"><strong>Important distinction:</strong> 64 is the total number of addresses in each subnet, not the number normally assigned to devices. The network address and broadcast address are reserved in ordinary IPv4 subnets, leaving 62 usable host addresses. Special cases such as /31 point-to-point links follow different rules.</div>
+ <h3>Why is the increment 64?</h3>
+ <p>Look at the subnet mask: <span class="mono">255.255.255.192</span>. The last octet is 192. Subtract it from 256: 256 − 192 = 64. That gives the block size. You can also see it directly from the four network starts: 0, 64, 128 and 192.</p>
+</section>
+<section id="practice">
+ <div class="kicker">09 · Check your understanding</div><h2>Try it yourself</h2>
+ <figure style="margin:0"><img class="photo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/d/d4/Wikimedia-servers-Sept04.jpg" alt="Racks of servers with cabling" onerror="this.parentNode.remove()"><figcaption class="caption">Server racks, where address planning is put to work. <a href="https://commons.wikimedia.org/wiki/File:Wikimedia-servers-Sept04.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+
+ <div class="exercise">
+  <h3>Question 1</h3><p>You are given <span class="mono">192.168.20.0/24</span>. You need eight equal subnets. How many addresses will each subnet contain?</p>
+  <button class="btn" onclick="document.getElementById('a1').classList.toggle('show')">Reveal explanation</button>
+  <p class="answer" id="a1">256 divided equally among 8 groups gives 32 addresses per subnet. The prefix becomes /27: three bits are borrowed from the original eight host bits, leaving five host bits. The subnet starts are .0, .32, .64, .96, .128, .160, .192 and .224.</p>
+ </div>
+ <div class="exercise">
+  <h3>Question 2</h3><p>For <span class="mono">192.168.10.77/26</span>, find the network address, usable host range and broadcast address.</p>
+  <button class="btn" onclick="document.getElementById('a2').classList.toggle('show')">Reveal explanation</button>
+  <p class="answer" id="a2">A /26 has blocks of 64, starting at .0, .64, .128 and .192. The value 77 falls between 64 and 127. The network address is 192.168.10.64, usable hosts run from 192.168.10.65 to 192.168.10.126, and the broadcast address is 192.168.10.127.</p>
+ </div>
+ <div class="exercise">
+  <h3>Question 3</h3><p>Five departments need equal subnets from <span class="mono">10.0.0.0/24</span>. Which prefix do you use, and how many usable hosts does each get?</p>
+  <button class="btn" onclick="document.getElementById('a3').classList.toggle('show')">Reveal explanation</button>
+  <p class="answer" id="a3">Equal subnetting creates groups in powers of two. Two borrowed bits give only 4 subnets, so borrow three to get 8. The prefix is /27, each subnet has 32 addresses and 30 usable hosts, and three subnets remain spare.</p>
+ </div>
+</section>
+</main>
+</div>
+<footer class="footer">Understanding Equal Subnetting: a manual IPv4 lesson.</footer>
+</body>
+</html>
