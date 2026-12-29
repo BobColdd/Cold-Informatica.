@@ -10,6 +10,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "public"
+GOAT_CODE = ""  # your GoatCounter code, e.g. "coldinformatica"
+
+
+def counted(text):
+    """Add the visit counter just before </body>."""
+    if not GOAT_CODE:
+        return text
+    tag = (f'<script data-goatcounter="https://{GOAT_CODE}.goatcounter.com/count" '
+           'async src="https://gc.zgo.at/count.js"></script>\n')
+    at = text.lower().rfind("</body>")
+    return text + tag if at < 0 else text[:at] + tag + text[at:]
+
 shutil.rmtree(OUT, ignore_errors=True)
 OUT.mkdir()
 
@@ -31,6 +43,7 @@ for page in sorted(ROOT.glob("*.html"), key=lambda p: p.name.lower()):
     if name == "admin.html":
         continue  # the posting page is published but not listed
     text = page.read_text(encoding="utf-8", errors="replace")
+    (OUT / page.name).write_text(counted(text), encoding="utf-8")
     title = re.search(r"<title[^>]*>(.*?)</title>", text, re.I | re.S)
     image = re.search(r"""<img\b[^>]*?\ssrc\s*=\s*(["'])(.*?)\1""", text, re.I | re.S)
     posts.append({
@@ -58,7 +71,7 @@ PAGE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cold Informatica</title>
+<title>Netford</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f7f8ff;color:#101640;font:1rem/1.6 system-ui,sans-serif}
@@ -82,7 +95,7 @@ h2{font-size:1.1rem;line-height:1.35;margin:0;color:#00008b}
 </style>
 </head>
 <body>
-<nav><div class="brand"><h1>Cold Informatica</h1><p>Tech, explained simply.</p></div>
+<nav><div class="brand"><h1>Netford</h1><p>Tech, explained simply.</p></div>
 <button class="on" data-t="">All posts</button>__TOPICS__</nav>
 <main>
 <input type="search" id="q" placeholder="Search posts" aria-label="Search posts">
@@ -104,5 +117,5 @@ buttons.forEach(b=>b.onclick=()=>{topic=b.dataset.t;buttons.forEach(x=>x.classLi
 </html>
 """
 page = PAGE.replace("__TOPICS__", topics).replace("__CARDS__", cards or "<p>No posts yet.</p>")
-(OUT / "index.html").write_text(page, encoding="utf-8")
+(OUT / "index.html").write_text(counted(page), encoding="utf-8")
 print(f"Built {len(posts)} post(s)")
