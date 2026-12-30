@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The history of non-relational databases, 1970 to 2026.">
+  <meta name="topic" content="Databases">
+  <meta name="date" content="2026-12-30">
+  <title>Beyond the Table — Non-Relational Databases: 1970–2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=IBM+Plex+Mono:wght@300;400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0e0e0e;
+      --paper: #f4f0e6;
+      --accent: #c1440e;
+      --gold: #b8860b;
+      --muted: #5a5248;
+      --rule: #c8bfae;
+      --code-bg: #1a1a2e;
+      --code-text: #a8d8ea;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.78;
+      overflow-x: hidden;
+    }
+
+    /* ─── MASTHEAD ─── */
+    .masthead {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .masthead::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 39px,
+          rgba(255,255,255,0.04) 39px,
+          rgba(255,255,255,0.04) 40px
+        );
+      pointer-events: none;
+    }
+
+    .masthead-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 70px 40px 60px;
+      position: relative;
+    }
+
+    .masthead-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+    }
+
+    .masthead h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 6vw, 4.8rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .masthead h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .masthead-sub {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: rgba(244, 240, 230, 0.65);
+      max-width: 560px;
+      margin-bottom: 40px;
+    }
+
+    .masthead-meta {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: rgba(244, 240, 230, 0.4);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 20px;
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    /* ─── TIMELINE NAV ─── */
+    .era-nav {
+      background: var(--ink);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 0 40px;
+    }
+
+    .era-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .era-nav-inner::-webkit-scrollbar { display: none; }
+
+    .era-link {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(244,240,230,0.45);
+      text-decoration: none;
+      padding: 14px 20px 12px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .era-link:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* ─── BODY LAYOUT ─── */
+    .page-body {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* ─── DECORATIVE RULE ─── */
+    .hr {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 48px 0;
+    }
+
+    .hr-double {
+      border: none;
+      height: 3px;
+      background: linear-gradient(to right, var(--rule) 0%, var(--ink) 50%, var(--rule) 100%);
+      margin: 60px 0;
+    }
+
+    /* ─── PULLQUOTE ─── */
+    .pullquote {
+      border-left: 4px solid var(--accent);
+      margin: 40px 0 40px 0;
+      padding: 10px 0 10px 28px;
+    }
+
+    .pullquote p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .pullquote cite {
+      display: block;
+      margin-top: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-style: normal;
+    }
+
+    /* ─── ERA SECTIONS ─── */
+    .era {
+      padding: 72px 0 48px;
+    }
+
+    .era-header {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 0 24px;
+      align-items: start;
+      margin-bottom: 40px;
+    }
+
+    .era-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+      letter-spacing: 0.08em;
+      padding-top: 4px;
+    }
+
+    .era-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .era-subtitle {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .era-body {
+      padding-left: 104px;
+    }
+
+    .era-body p {
+      margin-bottom: 22px;
+    }
+
+    /* ─── DB CARDS ─── */
+    .db-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 32px 0;
+    }
+
+    .db-card {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 20px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .db-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: var(--accent);
+    }
+
+    .db-card-type {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .db-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .db-card-year {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: rgba(244,240,230,0.4);
+      margin-bottom: 10px;
+    }
+
+    .db-card-desc {
+      font-size: 12px;
+      color: rgba(244,240,230,0.7);
+      line-height: 1.5;
+      font-family: 'Libre Baskerville', serif;
+    }
+
+    /* ─── CODE BLOCK ─── */
+    .code-block {
+      background: var(--code-bg);
+      padding: 28px 28px;
+      margin: 32px 0;
+      overflow-x: auto;
+      position: relative;
+    }
+
+    .code-block::before {
+      content: attr(data-label);
+      position: absolute;
+      top: 10px; right: 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(168,216,234,0.4);
+    }
+
+    .code-block pre {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--code-text);
+      white-space: pre;
+    }
+
+    .code-block .cm { color: #6a7fa8; }
+    .code-block .kw { color: #f0a500; }
+    .code-block .st { color: #7ec8a0; }
+    .code-block .nm { color: #e8a87c; }
+    .code-block .op { color: #d66c6c; }
+
+    /* ─── COMPARISON TABLE ─── */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 32px 0;
+      font-size: 14px;
+    }
+
+    .compare-table th {
+      background: var(--ink);
+      color: var(--paper);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 12px 16px;
+      text-align: left;
+    }
+
+    .compare-table td {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--rule);
+      font-family: 'Libre Baskerville', serif;
+      vertical-align: top;
+    }
+
+    .compare-table tr:nth-child(even) td {
+      background: rgba(0,0,0,0.03);
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      background: var(--accent);
+      color: #fff;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .tag.green { background: #2a7d4f; }
+    .tag.blue  { background: #1a4a7a; }
+    .tag.gold  { background: var(--gold); }
+
+    /* ─── SECTION HEADING ─── */
+    h2.section-h {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 40px 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    h3.sub-h {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 28px 0 10px;
+    }
+
+    /* ─── CALLOUT BOX ─── */
+    .callout {
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--gold);
+      padding: 20px 24px;
+      margin: 32px 0;
+      background: rgba(184,134,11,0.04);
+    }
+
+    .callout-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    /* ─── TIMELINE STRIP ─── */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      margin: 32px 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 0; bottom: 0;
+      width: 1px;
+      background: var(--rule);
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -25px; top: 7px;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .tl-year {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .tl-text {
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    /* ─── FOOTER ─── */
+    .page-footer {
+      background: var(--ink);
+      color: rgba(244,240,230,0.45);
+      padding: 40px;
+      margin-top: 80px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+
+    .page-footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .page-footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .masthead-inner > * {
+      animation: fadeUp 0.7s ease both;
+    }
+    .masthead-label  { animation-delay: 0.1s; }
+    .masthead h1     { animation-delay: 0.25s; }
+    .masthead-sub    { animation-delay: 0.4s; }
+    .masthead-meta   { animation-delay: 0.55s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 640px) {
+      .page-body { padding: 0 20px; }
+      .era-header { grid-template-columns: 1fr; }
+      .era-year { writing-mode: horizontal-tb; transform: none; margin-bottom: 4px; }
+      .era-body { padding-left: 0; }
+      .masthead-inner { padding: 48px 20px 40px; }
+      .era-nav { padding: 0 20px; }
+      .page-footer { padding: 32px 20px; }
+    }
+  </style>
+
+<style>/* Netford theme */
+:root{--ink:#101640;--paper:#f7f8ff;--accent:#00008b;--gold:#8a5a00;--muted:#545b80;--rule:#d5daf5;--code-bg:#eef0ff;--code-text:#101640}
+body{font-family:system-ui,sans-serif}
+.masthead,.page-footer{background:#00008b;color:#fff}.masthead::before{display:none}
+.masthead h1,.masthead h1 em,.era-nav .era-link{font-family:system-ui,sans-serif}
+.masthead-label,.masthead h1 em,.page-footer a{color:#c9d2ff}
+.masthead-sub,.masthead-meta,.era-link,.page-footer{color:#dfe4ff}
+.era-nav{background:#00008b}.era-link:hover{color:#fff;border-bottom-color:#fff}
+.page-footer div{color:#dfe4ff!important}
+.era-title,.era-year,.pullquote p{font-family:system-ui,sans-serif}
+.db-card{background:#fff;color:var(--ink);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.db-card-desc,.db-card-year{color:var(--muted)}
+.code-block{border:1px solid #c3caef;border-radius:10px}.code-block::before{color:#545b80}
+.code-block pre{color:#101640}.code-block .cm{color:#545b80}.code-block .kw{color:#00008b;font-weight:600}
+.code-block .st{color:#146c43}.code-block .nm{color:#8a4b00}.code-block .op{color:#a12626}
+.compare-table th{background:#00008b;color:#fff}
+.compare-table{display:block;overflow-x:auto}
+.all-posts{display:inline-block;margin-bottom:22px;color:#fff}
+@media(max-width:600px){.masthead-inner,.page-body{padding-left:20px;padding-right:20px}.era-nav{padding:0 8px}.era-header{grid-template-columns:40px 1fr}}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════ MASTHEAD ══════════════════════ -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="all-posts" href="./">← All posts · Netford</a>
+    <div class="masthead-label">Netford · Technical History Series</div>
+    <h1>Beyond the Table<br><em>The History of Non-Relational Databases</em></h1>
+    <p class="masthead-sub">From Edgar Codd's foundational provocation to the polyglot persistence landscape of 2026 — how the world learned that one model cannot hold all data.</p>
+    <div class="masthead-meta">
+      <span>PERIOD: 1970 – 2026</span>
+      <span>DOMAIN: Database Theory &amp; Systems</span>
+      <span>AUTHOR: Denis Kirui · Netford</span>
+      <span>PUBLISHED: May 2026</span>
+    </div>
+  </div>
+  <nav class="era-nav">
+    <div class="era-nav-inner">
+      <a class="era-link" href="#codd">The Codd Provocation</a>
+      <a class="era-link" href="#pre-nosql">Pre-NoSQL Era</a>
+      <a class="era-link" href="#nosql-rise">NoSQL Rises</a>
+      <a class="era-link" href="#types">Types &amp; Taxonomy</a>
+      <a class="era-link" href="#newsql">NewSQL &amp; Hybrids</a>
+      <a class="era-link" href="#cloud">Cloud Era</a>
+      <a class="era-link" href="#2026">State in 2026</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ══════════════════════ BODY ══════════════════════ -->
+<main class="page-body">
+
+  <!-- ── INTRO ── -->
+  <section class="era" id="intro">
+    <div class="pullquote">
+      <p>"Large data banks must be protected from having to know how data is internally represented."</p>
+      <cite>— Edgar F. Codd, A Relational Model of Data for Large Shared Data Banks, 1970</cite>
+    </div>
+
+    <p>The story of non-relational databases is, paradoxically, a story that begins with the man who invented the relational database. Edgar Codd's 1970 paper didn't just lay the groundwork for SQL — it also defined, by negative space, everything relational databases were <em>not</em> designed to do. Understanding NoSQL means understanding what Codd built, why it dominated for thirty years, and why the internet broke it.</p>
+
+    <p>This document traces the full arc: from hierarchical and network models that predate Codd, through the long relational supremacy, into the distributed chaos that forced engineers to reach for different tools, and finally to 2026 — where the question is no longer <em>relational or not</em>, but <em>which model for which workload</em>.</p>
+  </section>
+
+  <hr class="hr-double" />
+
+  <!-- ── ERA 1: CODD ── -->
+  <section class="era" id="codd">
+    <div class="era-header">
+      <div class="era-year">1970</div>
+      <div>
+        <div class="era-subtitle">The Provocation</div>
+        <h2 class="era-title">Edgar Codd and the Relational Model</h2>
+      </div>
+    </div>
+    <div class="era-body">
+
+      <p>In June 1970, Edgar Frank Codd — a mathematician and IBM researcher — published a twelve-page paper that would reshape computing. His central thesis: data should be stored in relations (tables), and users should query it through a high-level, set-based language without caring about physical storage. This was radical. At the time, most systems were navigational — you traversed pointers to find data, like following a road map.</p>
+
+      <p>Codd's twelve rules (later expanded) defined what a "fully relational" system must do. Among them: atomic data, no hidden ordering, logical-physical independence, and a single language for all data manipulation. IBM would eventually implement this vision in System R, which became the basis for SQL.</p>
+
+      <div class="callout">
+        <div class="callout-label">Why This Matters for Non-Relational History</div>
+        <p>Codd's model was perfect for structured, transactional data — banking, payroll, inventory. But it made implicit assumptions: data is structured, schemas are known in advance, relationships are fixed, and a single machine can hold it all. Every major NoSQL movement emerged precisely where one of these assumptions broke down.</p>
+      </div>
+
+      <h3 class="sub-h">What Came Before Codd</h3>
+      <p>To appreciate the relational revolution, consider what it replaced. The two dominant pre-relational models were hierarchical and network databases — and ironically, both of these were <em>non-relational</em>, meaning non-relational databases actually predate relational ones.</p>
+
+      <div class="db-grid">
+        <div class="db-card">
+          <div class="db-card-type">Hierarchical</div>
+          <div class="db-card-name">IBM IMS</div>
+          <div class="db-card-year">1966</div>
+          <div class="db-card-desc">IBM's Information Management System. Data stored as a tree — parent-child records. Used for Apollo program logistics. Still runs NASA and banking systems today.</div>
+        </div>
+        <div class="db-card">
+          <div class="db-card-type">Network Model</div>
+          <div class="db-card-name">CODASYL / IDS</div>
+          <div class="db-card-year">1969</div>
+          <div class="db-card-desc">Charles Bachman's Integrated Data Store. Records linked via set relationships — a graph, not a table. Powerful but required developers to know the data structure intimately.</div>
+        </div>
+        <div class="db-card">
+          <div class="db-card-type">File-Based</div>
+          <div class="db-card-name">ISAM / VSAM</div>
+          <div class="db-card-year">1960s</div>
+          <div class="db-card-desc">Indexed Sequential Access Method. Flat files with indexes. Efficient for sequential reads; catastrophic for ad-hoc queries. The ancestor of every CSV pipeline.</div>
+        </div>
+      </div>
+
+      <p>Codd looked at these navigational systems and saw a fundamental problem: to get data, you had to know how it was stored. Change the storage structure — say, add a new index — and every application that read that data had to be rewritten. He called this lack of <strong>data independence</strong> the core disease of 1960s databases.</p>
+
+      <p>The relational model, with SQL as its lingua franca, conquered enterprise computing across the 1980s and 1990s. Oracle, IBM DB2, Microsoft SQL Server, and later MySQL and PostgreSQL made the table the universal unit of data organization. For two decades, this was more than sufficient.</p>
+
+    </div>
+  </section>
+
+  <hr class="hr" />
+
+  <!-- ── ERA 2: PRE-NOSQL ── -->
+  <section class="era" id="pre-nosql">
+    <div class="era-header">
+      <div class="era-year">1990–2004</div>
+      <div>
+        <div class="era-subtitle">Stress Fractures</div>
+        <h2 class="era-title">When the Web Broke the Table</h2>
+      </div>
+    </div>
+    <div class="era-body">
+
+      <p>The internet changed everything. Not gradually — abruptly. By the late 1990s, websites were serving not thousands but millions of concurrent users. Amazon had product catalogues with highly variable attributes. Google was crawling the entire web. Facebook (not yet born) would eventually need to track social connections among a billion people. The relational database, designed for a corporate transaction processing environment, was encountering problems it was never built to solve.</p>
+
+      <p>The problems were architectural, not just performance-related. Relational databases scale <strong>vertically</strong> — you buy a bigger server. But there is a ceiling on how big a single server can be, and that ceiling is far below "handle half the internet." Horizontal scaling — distributing data across many machines — was deeply painful with SQL databases because of their ACID transaction requirements and rigid schemas.</p>
+
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Problem</th>
+              <th>Relational Response</th>
+              <th>Why It Failed at Scale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Too much data</strong></td>
+              <td>Buy a bigger server (vertical scale)</td>
+              <td>Hardware ceiling; cost becomes exponential</td>
+            </tr>
+            <tr>
+              <td><strong>Schema changes</strong></td>
+              <td>ALTER TABLE migrations</td>
+              <td>Locks tables; catastrophic at billion-row scale</td>
+            </tr>
+            <tr>
+              <td><strong>Variable data shapes</strong></td>
+              <td>Nullable columns; EAV pattern</td>
+              <td>EAV is unqueryable chaos; NULLs explode storage</td>
+            </tr>
+            <tr>
+              <td><strong>Distributed writes</strong></td>
+              <td>Two-phase commit (2PC)</td>
+              <td>Blocking protocol; single node failure stalls all writes</td>
+            </tr>
+            <tr>
+              <td><strong>High-speed reads</strong></td>
+              <td>Caching layers (Memcached)</td>
+              <td>Cache invalidation is a known hard problem</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>This is the period when the first practical non-relational systems for modern workloads were quietly being built inside large tech companies — not as academic projects, but as survival mechanisms.</p>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">1998</div>
+          <div class="tl-text">Carlo Strozzi coins the term "NoSQL" for his relational database that doesn't use SQL — a different meaning than it would later acquire. The term lies dormant.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2000</div>
+          <div class="tl-text">Amazon begins building internal distributed systems to handle their catalogue and order data. Seeds of what becomes DynamoDB are planted in their engineering culture.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2003</div>
+          <div class="tl-text">Google publishes the Google File System (GFS) paper — a distributed filesystem designed to run on commodity hardware. Durability through replication, not expensive hardware.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2004</div>
+          <div class="tl-text">Google publishes the MapReduce paper — batch processing of massive datasets across thousands of machines. Hadoop will implement this for the open-source world three years later.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="hr" />
+
+  <!-- ── ERA 3: NOSQL RISES ── -->
+  <section class="era" id="nosql-rise">
+    <div class="era-header">
+      <div class="era-year">2006–2012</div>
+      <div>
+        <div class="era-subtitle">The Movement</div>
+        <h2 class="era-title">NoSQL Rises: The Big Papers and the Open Source Explosion</h2>
+      </div>
+    </div>
+    <div class="era-body">
+
+      <p>Two papers defined the NoSQL era. One came from Google, the other from Amazon. Both were direct responses to the failure of relational databases at internet scale. Both were theoretical first, but open-source communities turned them into practical systems within years.</p>
+
+      <h2 class="section-h">Bigtable (2006)</h2>
+      <p>Google's Bigtable paper described a distributed storage system for structured data. It was not a relational database. Data was organized as a sparse, distributed, persistent multi-dimensional sorted map — indexed by row key, column key, and a timestamp. The model was column-oriented in a non-traditional sense: column families grouped related data, but each row could have arbitrary columns.</p>
+
+      <p>Bigtable was designed for Google's search indexing, Gmail, and Maps. Its key insight: <em>not all data benefits from the same storage model</em>. The open-source response was HBase (2007), built on top of Hadoop's HDFS, and eventually Apache Cassandra — though Cassandra had its own distinct lineage.</p>
+
+      <div class="code-block" data-label="Bigtable Data Model (Conceptual)">
+        <pre><span class="cm">// Bigtable: a map indexed by [RowKey][ColumnFamily:Column][Timestamp]</span>
+
+<span class="nm">webtable</span> = {
+  <span class="st">"com.google.www"</span>: {
+    <span class="kw">contents</span>: {
+      <span class="st">"html"</span>: { <span class="nm">t6</span>: <span class="st">"&lt;html&gt;...&lt;/html&gt;"</span>, <span class="nm">t5</span>: <span class="st">"&lt;html&gt;...old...&lt;/html&gt;"</span> }
+    },
+    <span class="kw">anchor</span>: {
+      <span class="st">"cnn.com"</span>: { <span class="nm">t9</span>: <span class="st">"Google"</span> },
+      <span class="st">"bbc.co.uk"</span>: { <span class="nm">t8</span>: <span class="st">"Search Engine"</span> }
+    }
+  }
+}
+
+<span class="cm">// No fixed schema. Each row can have different columns.</span>
+<span class="cm">// Multiple versions per cell via timestamps.</span></pre>
+      </div>
+
+      <h2 class="section-h">Dynamo (2007)</h2>
+      <p>Amazon's Dynamo paper was a different beast. Where Bigtable emphasized rich structure within a distributed system, Dynamo optimized for one thing: <em>always-available writes</em>. It introduced eventual consistency as a deliberate design choice — a heresy in the SQL world, where ACID was non-negotiable.</p>
+
+      <p>Dynamo used consistent hashing to distribute keys across nodes, vector clocks to track version conflicts, and a gossip protocol for node discovery. It sacrificed strong consistency for availability. The CAP theorem — formalized by Eric Brewer in 2000 — gave this a name: you can have at most two of Consistency, Availability, and Partition Tolerance. Dynamo chose AP.</p>
+
+      <div class="pullquote">
+        <p>"Dynamo sacrifices consistency under certain failure scenarios and uses optimistic replication, allowing changes to propagate in the background."</p>
+        <cite>— Amazon Dynamo Paper, 2007</cite>
+      </div>
+
+      <h2 class="section-h">The Open-Source Wave</h2>
+      <p>The publication of these papers triggered a gold rush. Engineers who had been solving the same problems internally now had intellectual permission and architectural blueprints. Between 2007 and 2012, an extraordinary number of non-relational databases appeared:</p>
+
+      <div class="db-grid">
+        <div class="db-card">
+          <div class="db-card-type">Document</div>
+          <div class="db-card-name">CouchDB</div>
+          <div class="db-card-year">2005</div>
+          <div class="db-card-desc">Damien Katz's HTTP-native, JSON document store. Pioneered multi-master replication and a MapReduce query interface.</div>
+        </div>
+        <div class="db-card">
+          <div class="db-card-type">Key-Value</div>
+          <div class="db-card-name">Redis</div>
+          <div class="db-card-year">2009</div>
+          <div class="db-card-desc">Salvatore Sanfilippo's in-memory data structure store. Not just a cache — supports sorted sets, pub/sub, streams. The Swiss Army knife of data engineering.</div>
+        </div>
+        <div class="db-card">
+          <div class="db-card-type">Document</div>
+          <div class="db-card-name">MongoDB</div>
+          <div class="db-card-year">2009</div>
+          <div class="db-card-desc">BSON documents, flexible schema, rich query language. Became the face of the NoSQL movement — and its most controversial representative.</div>
+        </div>
+        <div class="db-card">
+          <div class="db-card-type">Wide Column</div>
+          <div class="db-card-name">Cassandra</div>
+          <div class="db-card-year">2008</div>
+          <div class="db-card-desc">Born at Facebook for Inbox Search. Combines Dynamo's distribution model with Bigtable's data model. No single point of failure. Masterless architecture.</div>
+        </div>
+        <div class="db-card">
+          <div class="db-card-type">Graph</div>
+          <div class="db-card-name">Neo4j</div>
+          <div class="db-card-year">2007</div>
+          <div class="db-card-desc">Nodes and edges as first-class citizens. Cypher query language. For data where the relationships are as important as the entities.</div>
+        </div>
+        <div class="db-card">
+          <div class="db-card-type">Wide Column</div>
+          <div class="db-card-name">HBase</div>
+          <div class="db-card-year">2008</div>
+          <div class="db-card-desc">Open-source Bigtable built on HDFS. The storage layer of the Hadoop ecosystem. Strong consistency within a column family.</div>
+        </div>
+      </div>
+
+      <p>In 2009, Johan Oskarsson organized a meetup in San Francisco to discuss these new distributed, non-relational databases. He needed a hashtag and chose <strong>#NoSQL</strong>. The term stuck — not as a precise technical category, but as a cultural movement. NoSQL explicitly meant "not only SQL," a reframing from rejection to pragmatism.</p>
+
+    </div>
+  </section>
+
+  <hr class="hr" />
+
+  <!-- ── ERA 4: TYPES ── -->
+  <section class="era" id="types">
+    <div class="era-header">
+      <div class="era-year">Taxonomy</div>
+      <div>
+        <div class="era-subtitle">A Field Guide</div>
+        <h2 class="era-title">The Four Families of Non-Relational Databases</h2>
+      </div>
+    </div>
+    <div class="era-body">
+
+      <p>By 2012, "NoSQL" encompassed dozens of systems with radically different architectures. The field coalesced around four primary data models. Understanding these models — not specific products — is the permanent knowledge. Products come and go; the models explain <em>why</em> a given tool exists and what problems it was built to solve.</p>
+
+      <!-- KEY-VALUE -->
+      <h2 class="section-h">1. Key-Value Stores</h2>
+      <p>The simplest model: a dictionary. A key maps to a value. The database knows nothing about the value's structure — it's an opaque blob. This radical simplicity enables extraordinary speed and horizontal scalability. The trade-off: you can only look up data by its key. No queries over value contents.</p>
+
+      <div class="code-block" data-label="Redis — Key-Value">
+        <pre><span class="cm"># Set a user session (expires in 1 hour)</span>
+<span class="kw">SET</span> <span class="nm">session:user_1042</span> <span class="st">'{"name":"Denis","role":"admin"}'</span> <span class="kw">EX</span> 3600
+
+<span class="cm"># Atomic increment — no locking needed</span>
+<span class="kw">INCR</span> <span class="nm">pageviews:post_77</span>
+
+<span class="cm"># Sorted set — real-time leaderboard</span>
+<span class="kw">ZADD</span> <span class="nm">goals:scored</span> 23 <span class="st">"Haaland"</span>
+<span class="kw">ZADD</span> <span class="nm">goals:scored</span> 19 <span class="st">"Salah"</span>
+<span class="kw">ZREVRANGE</span> <span class="nm">goals:scored</span> 0 4 <span class="kw">WITHSCORES</span></pre>
+      </div>
+
+      <p><strong>Use when:</strong> caching, session management, rate limiting, real-time counters, leaderboards, pub/sub messaging.<br>
+      <strong>Avoid when:</strong> you need to query by value content, or data relationships are complex.</p>
+
+      <!-- DOCUMENT -->
+      <h2 class="section-h">2. Document Stores</h2>
+      <p>Document databases store self-describing, semi-structured documents — typically JSON or BSON. Unlike key-value stores, the database understands the document's internal structure and can index and query on any field. Unlike relational databases, there is no fixed schema: different documents in the same collection can have different fields.</p>
+
+      <div class="code-block" data-label="MongoDB — Document Store">
+        <pre><span class="cm">// Inserting a product with variable attributes</span>
+db.products.<span class="kw">insertOne</span>({
+  _id: ObjectId(<span class="st">"507f1f77bcf86cd799439011"</span>),
+  name: <span class="st">"Espresso Machine"</span>,
+  category: <span class="st">"Appliances"</span>,
+  price: 24900,
+  specs: {
+    voltage: <span class="st">"240V"</span>,
+    pressure_bars: 15,
+    milk_frother: <span class="kw">true</span>
+  },
+  tags: [<span class="st">"coffee"</span>, <span class="st">"kitchen"</span>, <span class="st">"premium"</span>]
+})
+
+<span class="cm">// Query — no JOIN needed, nested data is in the document</span>
+db.products.<span class="kw">find</span>({
+  <span class="st">"specs.milk_frother"</span>: <span class="kw">true</span>,
+  price: { <span class="op">$lt</span>: 30000 }
+})</pre>
+      </div>
+
+      <p><strong>Use when:</strong> catalogue systems, content management, user profiles, mobile app backends, any domain where data shapes vary by entity.<br>
+      <strong>Avoid when:</strong> strong transactional consistency is required across many related entities, or data is inherently tabular and uniform.</p>
+
+      <!-- WIDE COLUMN -->
+      <h2 class="section-h">3. Wide-Column Stores</h2>
+      <p>Wide-column stores are often misunderstood. They look superficially like tables but behave very differently. Each row is identified by a primary key, but different rows can have entirely different columns. The fundamental unit of storage is the column, not the row — which enables very fast reads of a specific column across millions of rows.</p>
+
+      <div class="code-block" data-label="Apache Cassandra — CQL">
+        <pre><span class="cm">-- Data model driven by query patterns, not normalization</span>
+<span class="kw">CREATE TABLE</span> match_events_by_team (
+  team_id     UUID,
+  match_date  TIMESTAMP,
+  event_type  TEXT,
+  player_name TEXT,
+  minute      INT,
+  <span class="kw">PRIMARY KEY</span> ((team_id), match_date, minute)
+) <span class="kw">WITH CLUSTERING ORDER BY</span> (match_date <span class="op">DESC</span>, minute <span class="op">ASC</span>);
+
+<span class="cm">-- Always query by partition key for O(1) lookup</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> match_events_by_team
+<span class="kw">WHERE</span> team_id = <span class="nm">fc12-...</span>
+  <span class="kw">AND</span> match_date >= <span class="st">'2026-01-01'</span>;</pre>
+      </div>
+
+      <p><strong>Use when:</strong> write-heavy workloads, time-series data, IoT sensor streams, audit logs, recommendation systems at massive scale.<br>
+      <strong>Avoid when:</strong> you need ad-hoc queries on arbitrary columns, or your read patterns aren't known in advance (Cassandra schema design is query-first).</p>
+
+      <!-- GRAPH -->
+      <h2 class="section-h">4. Graph Databases</h2>
+      <p>Graph databases store data as nodes (entities) and edges (relationships), both of which can carry properties. This is not just an aesthetic choice — for highly connected data, the performance advantage is fundamental. In a relational database, finding friends-of-friends-of-friends requires multiple JOIN operations that scale poorly. In a graph database, you simply traverse edges.</p>
+
+      <div class="code-block" data-label="Neo4j — Cypher Query Language">
+        <pre><span class="cm">// Create nodes and relationships</span>
+<span class="kw">CREATE</span> (denis:Person { name: <span class="st">"Denis"</span>, role: <span class="st">"Data Engineer"</span> })
+<span class="kw">CREATE</span> (netford:Organization { name: <span class="st">"Netford"</span> })
+<span class="kw">CREATE</span> (denis)-[:FOUNDED { year: 2026 }]->(netford)
+
+<span class="cm">// Find all people Denis collaborates with</span>
+<span class="cm">// within 3 hops — trivial in Cypher</span>
+<span class="kw">MATCH</span> (denis:Person { name: <span class="st">"Denis"</span> })-[:COLLABORATES*1..3]-(collaborator)
+<span class="kw">RETURN</span> collaborator.name, collaborator.role</pre>
+      </div>
+
+      <p><strong>Use when:</strong> social networks, fraud detection, knowledge graphs, recommendation engines, network topology, identity and access management.<br>
+      <strong>Avoid when:</strong> data is not fundamentally relational in the graph sense, or you need bulk analytics rather than traversal queries.</p>
+
+    </div>
+  </section>
+
+  <hr class="hr" />
+
+  <!-- ── ERA 5: NEWSQL ── -->
+  <section class="era" id="newsql">
+    <div class="era-header">
+      <div class="era-year">2010–2017</div>
+      <div>
+        <div class="era-subtitle">The Counter-Movement</div>
+        <h2 class="era-title">NewSQL and the Backlash: "NoSQL Went Too Far"</h2>
+      </div>
+    </div>
+    <div class="era-body">
+
+      <p>By 2011, the initial euphoria around NoSQL was meeting engineering reality. MongoDB's early versions had notorious durability issues — its default write concern did not wait for disk acknowledgment, leading to data loss on crashes. The "eventual consistency" model of Cassandra was difficult to reason about for business logic. Engineers who had happily abandoned ACID were now discovering why ACID existed.</p>
+
+      <p>Matt Aslett of the 451 Group coined the term <strong>NewSQL</strong> in 2011 to describe a new category: systems that provided the horizontal scalability of NoSQL with the ACID guarantees and SQL interface of traditional relational databases. This wasn't a capitulation to the old world — it was a synthesis.</p>
+
+      <div class="db-grid">
+        <div class="db-card">
+          <div class="db-card-type">NewSQL</div>
+          <div class="db-card-name">Google Spanner</div>
+          <div class="db-card-year">2012</div>
+          <div class="db-card-desc">Globally distributed, externally consistent database using TrueTime (atomic clocks + GPS) for globally ordered transactions. Published as paper 2012; public cloud 2017.</div>
+        </div>
+        <div class="db-card">
+          <div class="db-card-type">NewSQL</div>
+          <div class="db-card-name">CockroachDB</div>
+          <div class="db-card-year">2015</div>
+          <div class="db-card-desc">Open-source Spanner-inspired distributed SQL. Survives datacenter failures. PostgreSQL wire-compatible. Named after the insect's survivability.</div>
+        </div>
+        <div class="db-card">
+          <div class="db-card-type">NewSQL</div>
+          <div class="db-card-name">TiDB</div>
+          <div class="db-card-year">2015</div>
+          <div class="db-card-desc">PingCAP's distributed SQL database. MySQL compatible. Separates compute and storage. Dominant in China's fintech infrastructure.</div>
+        </div>
+        <div class="db-card">
+          <div class="db-card-type">NewSQL</div>
+          <div class="db-card-name">YugabyteDB</div>
+          <div class="db-card-year">2017</div>
+          <div class="db-card-desc">PostgreSQL and Cassandra compatible APIs in one system. Geo-distributed. Built for cloud-native applications requiring both relational and time-series capabilities.</div>
+        </div>
+      </div>
+
+      <p>The NewSQL moment revealed something important: the database field was not moving from relational to non-relational. It was fragmenting. Different workloads would use different systems, and the best engineers would know <em>which tool fits which problem</em> — rather than advocating for any single model as universal truth.</p>
+
+      <div class="callout">
+        <div class="callout-label">The "Stonebraker Critique"</div>
+        <p>Michael Stonebraker — creator of Postgres and Ingres, winner of the 2014 Turing Award — was blunt: NoSQL databases were not actually faster than relational ones for most workloads. Overhead came from parsing SQL, not from the relational model itself. His systems VoltDB and SciDB proved that relational architectures, redesigned for modern hardware, could outperform many NoSQL systems at their own games.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="hr" />
+
+  <!-- ── ERA 6: CLOUD ── -->
+  <section class="era" id="cloud">
+    <div class="era-header">
+      <div class="era-year">2012–2022</div>
+      <div>
+        <div class="era-subtitle">Managed Everything</div>
+        <h2 class="era-title">The Cloud Era: Databases as a Service</h2>
+      </div>
+    </div>
+    <div class="era-body">
+
+      <p>Amazon Web Services launched DynamoDB in January 2012 — the public, fully managed version of the Dynamo architecture that had been internal at Amazon for years. You no longer needed to operate a Cassandra cluster to get a globally scalable key-value store. You paid by request, and AWS handled replication, patching, and capacity. This was the beginning of DBaaS — Database as a Service.</p>
+
+      <p>The cloud hyperscalers then productized virtually every database category. The result: the operational burden of running non-relational databases dropped to near zero, and adoption exploded. You no longer needed a specialized infrastructure team to run MongoDB or Redis — you clicked a button.</p>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Cloud Provider</th>
+            <th>Key-Value / Document</th>
+            <th>Wide Column</th>
+            <th>Graph</th>
+            <th>Time-Series</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>AWS</strong></td>
+            <td>DynamoDB, ElastiCache</td>
+            <td>Keyspaces (Cassandra)</td>
+            <td>Neptune</td>
+            <td>Timestream</td>
+          </tr>
+          <tr>
+            <td><strong>Google Cloud</strong></td>
+            <td>Firestore, Memorystore</td>
+            <td>Bigtable</td>
+            <td>—</td>
+            <td>BigQuery (analytical)</td>
+          </tr>
+          <tr>
+            <td><strong>Azure</strong></td>
+            <td>Cosmos DB (multi-model)</td>
+            <td>Cosmos DB (Cassandra API)</td>
+            <td>Cosmos DB (Gremlin)</td>
+            <td>Azure Data Explorer</td>
+          </tr>
+          <tr>
+            <td><strong>MongoDB Atlas</strong></td>
+            <td>Document (primary)</td>
+            <td>—</td>
+            <td>Atlas Graph Lookup</td>
+            <td>Time Series collections</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Azure Cosmos DB deserves special mention as a <strong>multi-model database</strong> — a single engine that exposes different APIs depending on your data model: document (MongoDB API), key-value, wide column (Cassandra API), and graph (Gremlin). This approach acknowledged the polyglot persistence reality: enterprises didn't want to run five different database clusters, but they needed five different data models.</p>
+
+      <h2 class="section-h">The Search Database Family</h2>
+      <p>Alongside the four classical NoSQL families, this era saw the emergence of <strong>search-oriented databases</strong> as a distinct category — not just for full-text search but as primary data stores with powerful query capabilities.</p>
+
+      <div class="db-grid">
+        <div class="db-card">
+          <div class="db-card-type">Search</div>
+          <div class="db-card-name">Elasticsearch</div>
+          <div class="db-card-year">2010</div>
+          <div class="db-card-desc">Built on Apache Lucene. Distributed full-text search with real-time indexing. Became the E in ELK Stack (Elasticsearch, Logstash, Kibana) — the standard for log analytics.</div>
+        </div>
+        <div class="db-card">
+          <div class="db-card-type">Search</div>
+          <div class="db-card-name">OpenSearch</div>
+          <div class="db-card-year">2021</div>
+          <div class="db-card-desc">AWS-backed Elasticsearch fork after Elastic changed its license. The open-source community's response to commercial enclosure of open-source infrastructure.</div>
+        </div>
+        <div class="db-card">
+          <div class="db-card-type">Time-Series</div>
+          <div class="db-card-name">InfluxDB</div>
+          <div class="db-card-year">2013</div>
+          <div class="db-card-desc">Purpose-built for time-stamped data — metrics, IoT sensors, financial tick data. Flux query language. Compression optimized for high-frequency writes.</div>
+        </div>
+        <div class="db-card">
+          <div class="db-card-type">Time-Series</div>
+          <div class="db-card-name">TimescaleDB</div>
+          <div class="db-card-year">2017</div>
+          <div class="db-card-desc">PostgreSQL extension for time-series data. Full SQL compatibility. Hypertables automatically partition data by time for performance while maintaining familiar interfaces.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="hr" />
+
+  <!-- ── ERA 7: 2026 ── -->
+  <section class="era" id="2026">
+    <div class="era-header">
+      <div class="era-year">2026</div>
+      <div>
+        <div class="era-subtitle">The Present State</div>
+        <h2 class="era-title">Non-Relational Databases in 2026</h2>
+      </div>
+    </div>
+    <div class="era-body">
+
+      <p>The database landscape of 2026 is defined not by the victory of any single paradigm, but by <strong>polyglot persistence</strong> — the engineering philosophy that different data problems require different storage solutions, and mature systems intentionally use multiple database types. A modern application might use PostgreSQL for transactional data, Redis for caching and pub/sub, Elasticsearch for full-text search, and Cassandra for time-series events — all in the same architecture.</p>
+
+      <h2 class="section-h">Vector Databases: The AI-Driven Category</h2>
+      <p>The most significant new database category of the 2020s is the <strong>vector database</strong> — non-relational by nature, and born from the demands of machine learning. Large language models, image recognition, and recommendation systems all operate on high-dimensional numerical vectors (embeddings). Finding semantically similar items means finding geometrically close vectors in high-dimensional space — an operation that traditional databases handle catastrophically poorly.</p>
+
+      <div class="db-grid">
+        <div class="db-card">
+          <div class="db-card-type">Vector</div>
+          <div class="db-card-name">Pinecone</div>
+          <div class="db-card-year">2019</div>
+          <div class="db-card-desc">Managed vector database. HNSW and IVFPQ indexes for approximate nearest neighbor search. The standard choice for production RAG (Retrieval-Augmented Generation) pipelines.</div>
+        </div>
+        <div class="db-card">
+          <div class="db-card-type">Vector</div>
+          <div class="db-card-name">Weaviate</div>
+          <div class="db-card-year">2019</div>
+          <div class="db-card-desc">Open-source, multimodal. Stores objects AND their vector representations together. GraphQL API. First-class support for hybrid search (vector + keyword).</div>
+        </div>
+        <div class="db-card">
+          <div class="db-card-type">Vector</div>
+          <div class="db-card-name">pgvector</div>
+          <div class="db-card-year">2021</div>
+          <div class="db-card-desc">PostgreSQL extension adding vector column types and similarity search. Brought vector search to the 800M+ PostgreSQL installations. Proof that SQL is extensible enough to absorb new paradigms.</div>
+        </div>
+        <div class="db-card">
+          <div class="db-card-type">Vector</div>
+          <div class="db-card-name">Qdrant</div>
+          <div class="db-card-year">2021</div>
+          <div class="db-card-desc">Rust-based vector store optimized for high-throughput similarity search. Payload filtering allows metadata-conditioned vector search — essential for multi-tenant AI applications.</div>
+        </div>
+      </div>
+
+      <div class="code-block" data-label="pgvector — Semantic Search in PostgreSQL">
+        <pre><span class="cm">-- Store article embeddings alongside text</span>
+<span class="kw">CREATE TABLE</span> articles (
+  id          SERIAL <span class="kw">PRIMARY KEY</span>,
+  title       TEXT,
+  content     TEXT,
+  embedding   vector(1536)   <span class="cm">-- OpenAI text-embedding-3-small</span>
+);
+
+<span class="cm">-- Find the 5 most semantically similar articles</span>
+<span class="cm">-- to a given query embedding</span>
+<span class="kw">SELECT</span> title, content,
+       embedding <span class="op">&lt;=&gt;</span> <span class="nm">$1</span> <span class="kw">AS</span> distance
+<span class="kw">FROM</span>   articles
+<span class="kw">ORDER BY</span> distance
+<span class="kw">LIMIT</span>  5;</pre>
+      </div>
+
+      <h2 class="section-h">The Convergence Trend</h2>
+      <p>A striking feature of 2026's database landscape is <strong>convergence</strong>: established databases are absorbing capabilities from adjacent categories rather than ceding ground to specialists.</p>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">MongoDB 6.0+</div>
+          <div class="tl-text">Added native time-series collections, vector search (Atlas Vector Search), and column-store format for analytics — collapsing document, vector, and analytical into one system.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">PostgreSQL 16+</div>
+          <div class="tl-text">With pgvector, pg_trgm, and JSONB, PostgreSQL handles document, full-text search, and vector workloads. Many teams replaced MongoDB, Elasticsearch, and Pinecone with Postgres alone.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">Redis Stack</div>
+          <div class="tl-text">Redis added JSON (RedisJSON), graph (RedisGraph — now archived), search (RediSearch), time-series (RedisTimeSeries), and vector similarity into one runtime. The "not only a cache" era is complete.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">DuckDB (2019–2026)</div>
+          <div class="tl-text">The embeddable OLAP database. DuckDB queries Parquet files, JSON, CSV, and remote object storage with full SQL. No server. Runs in your Python process. The SQLite of analytical computing — and one of the most significant database innovations of the decade.</div>
+        </div>
+      </div>
+
+      <h2 class="section-h">Where Things Stand: 2026 Landscape Map</h2>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Leading Systems</th>
+            <th>Dominant Use Case</th>
+            <th>Trajectory</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Key-Value</strong></td>
+            <td>Redis, DynamoDB, Valkey</td>
+            <td>Cache, session, real-time pub/sub</td>
+            <td><span class="tag green">Stable</span></td>
+          </tr>
+          <tr>
+            <td><strong>Document</strong></td>
+            <td>MongoDB, Firestore, Couchbase</td>
+            <td>App backends, catalogues, CMS</td>
+            <td><span class="tag blue">Mature</span></td>
+          </tr>
+          <tr>
+            <td><strong>Wide Column</strong></td>
+            <td>Cassandra, Bigtable, ScyllaDB</td>
+            <td>IoT, time-series, write-heavy logs</td>
+            <td><span class="tag blue">Mature</span></td>
+          </tr>
+          <tr>
+            <td><strong>Graph</strong></td>
+            <td>Neo4j, Amazon Neptune, TigerGraph</td>
+            <td>Fraud, social, knowledge graphs</td>
+            <td><span class="tag green">Growing</span></td>
+          </tr>
+          <tr>
+            <td><strong>Search</strong></td>
+            <td>Elasticsearch, OpenSearch, Typesense</td>
+            <td>Full-text, log analytics, e-commerce search</td>
+            <td><span class="tag blue">Mature</span></td>
+          </tr>
+          <tr>
+            <td><strong>Time-Series</strong></td>
+            <td>InfluxDB, TimescaleDB, QuestDB</td>
+            <td>Metrics, monitoring, financial tick data</td>
+            <td><span class="tag green">Growing</span></td>
+          </tr>
+          <tr>
+            <td><strong>Vector</strong></td>
+            <td>Pinecone, Weaviate, pgvector, Qdrant</td>
+            <td>RAG pipelines, semantic search, recommenders</td>
+            <td><span class="tag" style="background:#7b2d8b">Explosive</span></td>
+          </tr>
+          <tr>
+            <td><strong>Analytical / OLAP</strong></td>
+            <td>DuckDB, ClickHouse, BigQuery, Snowflake</td>
+            <td>BI, data warehousing, large-scale aggregation</td>
+            <td><span class="tag" style="background:#7b2d8b">Explosive</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="pullquote">
+        <p>"The question is no longer 'should I use SQL or NoSQL?' The question is: 'What is the access pattern? What are the consistency requirements? What is the scale?' The answer to those three questions selects your database."</p>
+        <cite>— Engineering consensus, 2026</cite>
+      </div>
+
+      <h2 class="section-h">What Would Codd Think?</h2>
+      <p>Edgar Codd died in 2003, before the NoSQL movement had a name. But his intellectual legacy is more present than ever — and more nuanced. The key insight of his 1970 paper was not "use tables for everything." It was that the physical and logical representation of data should be independent, and that users should interact with data through a declarative, high-level language rather than navigating physical pointers.</p>
+
+      <p>On those terms, Codd would recognize CQL (Cassandra's query language) and MongoDB's aggregation pipeline as legitimate descendants of his thinking — high-level, declarative, abstracted from storage. He might even approve of vector databases, which are fundamentally about giving users a high-level semantic access layer ("find similar") over a complex physical index (HNSW graphs).</p>
+
+      <p>What Codd warned against — and what the worst NoSQL implementations of 2010–2014 actually did — was exposing physical access patterns directly to the application developer. A Cassandra schema designed without understanding how it would be queried is a navigational database in disguise: you traverse a data structure instead of declaring what you want. The lesson is ancient. The tools are new. The tension never goes away.</p>
+
+      <div class="callout">
+        <div class="callout-label">The Permanent Lesson</div>
+        <p>Non-relational databases are not the rejection of Codd. They are the expansion of his central argument: match the data model to the problem. Codd's problem was tabular, transactional enterprise data, and he gave us the relational model. The internet gave us unstructured, distributed, high-velocity, high-dimensionality data — and engineers gave us the models to match. The discipline is always the same: understand your data before you choose your tool.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="hr-double" />
+
+  <!-- ── CLOSING ── -->
+  <section class="era">
+    <div class="era-body" style="padding-left:0">
+      <h2 class="section-h">Conclusion: Fifty Years Beyond the Table</h2>
+      <p>From the hierarchical trees of IBM IMS in 1966, through Codd's relational revolution, the internet's stress fractures, the NoSQL explosion, the NewSQL synthesis, and now the AI-driven vector database era — the history of non-relational databases is a continuous negotiation between the demands of data and the limits of any single model.</p>
+
+      <p>What makes this history useful for a working data engineer in Nairobi in 2026 is not the names and dates. It is the underlying pattern: every time a new data problem appeared — high write throughput, variable schemas, graph traversal, semantic similarity — engineers found the relational model insufficient and built a new data structure to match. The new data structure needed a new storage format, a new access pattern, a new query interface, and a new operational model.</p>
+
+      <p>Understanding <em>why</em> each model exists means you can reason about new databases you've never seen before. The next category will emerge from a new class of problem — and when it does, the engineer who understands the history will recognize the pattern immediately.</p>
+
+      <p style="font-style:italic; color:var(--muted); margin-top:40px;">The table is not dead. It never was. But it was never the whole story either.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer class="page-footer">
+  <div class="page-footer-inner">
+    <div>
+      <div style="color:var(--paper); font-size:13px; margin-bottom:6px; font-family:'Playfair Display',serif;">Netford</div>
+      <div>Technical History Series · neckhards.org</div>
+    </div>
+    <div style="text-align:right;">
+      <div>Denis Kirui · Nairobi, Kenya</div>
+      <div style="margin-top:4px;">Published May 2026 · Non-Relational Databases: 1970–2026</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
