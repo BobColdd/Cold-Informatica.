@@ -532,6 +532,7 @@ body{font-family:system-ui,sans-serif}
 .all-posts{display:inline-block;margin-bottom:22px;color:#fff}
 @media(max-width:600px){.masthead-inner,.page-body{padding-left:20px;padding-right:20px}.era-nav{padding:0 8px}.era-header{grid-template-columns:40px 1fr}}
 </style>
+<style>.masthead{background:linear-gradient(90deg,rgba(0,0,139,.95),rgba(0,0,139,.72)),url("https://upload.wikimedia.org/wikipedia/commons/d/d4/Wikimedia-servers-Sept04.jpg") center/cover,#00008b}.nf{margin:8px 0 32px}.nf img{display:block;width:100%;height:320px;object-fit:cover;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 76%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 76%,transparent)}.nf figcaption{font:.8rem/1.5 system-ui,sans-serif;color:#545b80}.nf a{color:inherit}@media(max-width:600px){.nf img{height:220px}}</style>
 </head>
 <body>
 
@@ -589,6 +590,7 @@ body{font-family:system-ui,sans-serif}
       </div>
     </div>
     <div class="era-body">
+<figure class="nf"><img src="https://upload.wikimedia.org/wikipedia/commons/a/af/DM_IBM_S360.jpg" alt="An IBM System/360, the mainframe family of Codd’s era." loading="lazy" onerror="this.parentNode.remove()"><figcaption>An IBM System/360, the mainframe family of Codd’s era. <a href="https://commons.wikimedia.org/wiki/File:DM_IBM_S360.jpg">Photo: Ben Franske, CC BY 2.5</a></figcaption></figure>
 
       <p>In June 1970, Edgar Frank Codd — a mathematician and IBM researcher — published a twelve-page paper that would reshape computing. His central thesis: data should be stored in relations (tables), and users should query it through a high-level, set-based language without caring about physical storage. This was radical. At the time, most systems were navigational — you traversed pointers to find data, like following a road map.</p>
 
@@ -722,6 +724,7 @@ body{font-family:system-ui,sans-serif}
       </div>
     </div>
     <div class="era-body">
+<figure class="nf"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Linksys48portswitch.jpg" alt="Networking hardware: scaling out means many connected machines." loading="lazy" onerror="this.parentNode.remove()"><figcaption>Networking hardware: scaling out means many connected machines. <a href="https://commons.wikimedia.org/wiki/File:Linksys48portswitch.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
 
       <p>Two papers defined the NoSQL era. One came from Google, the other from Amazon. Both were direct responses to the failure of relational databases at internet scale. Both were theoretical first, but open-source communities turned them into practical systems within years.</p>
 
@@ -982,6 +985,7 @@ db.products.<span class="kw">find</span>({
       </div>
     </div>
     <div class="era-body">
+<figure class="nf"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d4/Wikimedia-servers-Sept04.jpg" alt="Server racks, the hardware behind managed databases." loading="lazy" onerror="this.parentNode.remove()"><figcaption>Server racks, the hardware behind managed databases. <a href="https://commons.wikimedia.org/wiki/File:Wikimedia-servers-Sept04.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
 
       <p>Amazon Web Services launched DynamoDB in January 2012 — the public, fully managed version of the Dynamo architecture that had been internal at Amazon for years. You no longer needed to operate a Cassandra cluster to get a globally scalable key-value store. You paid by request, and AWS handled replication, patching, and capacity. This was the beginning of DBaaS — Database as a Service.</p>
 
@@ -1076,6 +1080,7 @@ db.products.<span class="kw">find</span>({
       </div>
     </div>
     <div class="era-body">
+<figure class="nf"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5d/Silicon_wafer_with_mirror_finish.jpg" alt="A silicon wafer, where the chips behind today’s workloads begin." loading="lazy" onerror="this.parentNode.remove()"><figcaption>A silicon wafer, where the chips behind today’s workloads begin. <a href="https://commons.wikimedia.org/wiki/File:Silicon_wafer_with_mirror_finish.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
 
       <p>The database landscape of 2026 is defined not by the victory of any single paradigm, but by <strong>polyglot persistence</strong> — the engineering philosophy that different data problems require different storage solutions, and mature systems intentionally use multiple database types. A modern application might use PostgreSQL for transactional data, Redis for caching and pub/sub, Elasticsearch for full-text search, and Cassandra for time-series events — all in the same architecture.</p>
 
